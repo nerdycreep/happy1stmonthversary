@@ -803,8 +803,8 @@ input:focus-visible{
 .stack-zone{
   position:relative;
 
-  width:260px;
-  height:320px;
+  width:280px;
+  height:380px;
 
   margin-bottom:22px;
 }
@@ -812,6 +812,8 @@ input:focus-visible{
 .polaroid{
   position:absolute;
   inset:0;
+  margin:auto;
+  box-sizing:border-box;
 
   background:#fff;
 
@@ -839,6 +841,7 @@ input:focus-visible{
 
 .polaroid .photo{
   flex:1;
+  min-height:0;
 
   width:100%;
 
@@ -1910,6 +1913,14 @@ footer.tiny{
           '<div class="caption">♥</div>';
 
 
+        /* Ukuran polaroid mengikuti rasio asli foto */
+        var img = card.querySelector('img');
+
+        img.addEventListener('load', function(){
+          fitPolaroid(card, img);
+        });
+
+
         card.addEventListener(
           'click',
           function(){
@@ -1937,6 +1948,27 @@ footer.tiny{
 
 
     reflowStack();
+
+  }
+
+
+  function fitPolaroid(card, img){
+
+    var w = img.naturalWidth;
+    var h = img.naturalHeight;
+
+    if(!w || !h){
+      return;
+    }
+
+    /* bingkai: kiri+kanan 30px, atas+bawah 62px (termasuk border) */
+    var scale = Math.min(250 / w, 318 / h);
+
+    card.style.width =
+      Math.round(w * scale) + 30 + 'px';
+
+    card.style.height =
+      Math.round(h * scale) + 62 + 'px';
 
   }
 
